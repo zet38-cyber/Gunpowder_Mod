@@ -4481,7 +4481,7 @@ do DoNothing
 // из BattleAI.ai, блок #PEHOTASTRELKI_3 (строка 3004), правил 63
 if GetMeleeForceDiff < 100 St_Attack = 0 GetLastCommTime > 0 St_KareFormation = 0 St_Attack = 0 GetTired < 15 DistToMT < 1600 DistToMT > 800 GetPolkCommand < 4 IsMTCavalry = 0
 do FormateToKare 141
-if GetLastCommTime > 0 St_KareFormation = 1 St_Attack = 0 GetTired > 95 GetStandTime > 9 DistToMT > 600
+if GetLastCommTime > 0 St_Attack = 0 GetTired > 95 GetStandTime > 9 DistToMT > 600 St_SquareFormation = 1
 do FormateToLine 143
 if GetLastCommTime > 0 St_March = 1 DistToMT < 1250 St_LineFormation = 0 St_KareFormation = 0 UnitsAmount > 31 UnitsAmountMT > 31
 do FormateToLine 112
@@ -4523,9 +4523,9 @@ if GetLastCommTime > 0 St_March = 1 GetLastCommTime > 4 St_March = 1 DistToAim <
 do Stop 150
 if GetLastCommTime > 10 GetTired < 10 UnitsAmount > 31 DistToMT > 1000
 do Stop 50
-if HaveReserv = 0 GetLastCommTime > 0 GetStandTime > 2 IsInBatter > 0 GetTired > 40 DistToMT > 1000 UnitsAmount > 31 GetBarrierToMT < 180
+if HaveReserv = 0 GetLastCommTime > 0 GetTired > 40 DistToMT < 1000 UnitsAmount > 31 GetBarrierToMT < 180 FlankThreat = 1 TiredMT > 40
 do MoveBack 60
-if HaveReserv = 0 GetLastCommTime > 0 GetStandTime > 2 IsInBatter > 0 GetTired > 40 DistToMT > 1000 UnitsAmount > 31 GetBarrierToMT < 180
+if HaveReserv = 0 GetLastCommTime > 0 IsInBatter > 0 GetTired > 40 DistToMT < 1000 UnitsAmount > 31 GetBarrierToMT < 180
 do MoveBack 61
 if HaveReserv = 0 GetLastCommTime > 0 St_Attack = 1 DistToMT < 900 DistToMT > 400 UnitsAmount > 31 Moral < 150 FireDanger > 30 FireForceDifference < -200 GetTired > 30 GetBarrierToMT < 180
 do MoveBack 62
@@ -4547,7 +4547,7 @@ if HaveReserv = 0 IsStandGround = 0 GetLastCommTime > 0 GetLastCommTime > 4 Dist
 do MoveBack 67
 if HaveReserv = 0 GetLastCommTime > 0 St_Attack = 1 FireDanger > 40 DistToMT < 1000 Moral < 50 UnitsAmountMT > 31 UnitsAmount > 31 GetBarrierToMT < 180
 do MoveBack 68
-if HaveReserv = 0 GetLastCommTime > 0 IsStandGround = 0 GetStandTime > 2 DistToMT < 800 DistToMT > 300 FireDanger > 100 UnitsAmountMT > 31 UnitsAmount > 31 GetBarrierToMT < 180
+if HaveReserv = 0 GetLastCommTime > 0 IsStandGround = 0 GetStandTime > 2 DistToMT < 1000 DistToMT > 750 FireDanger > 100 UnitsAmountMT > 31 UnitsAmount > 31 GetBarrierToMT < 180
 do MoveBack 69
 if HaveReserv = 0 GetLastCommTime > 0 GetLastCommTime > 4 IsStandGround = 0 St_Attack = 0 Encircle > 54 FireDanger > 100 UnitsAmount > 31 GetBarrierToMT < 180
 do MoveBack 60
@@ -4972,7 +4972,7 @@ do DoNothing 500000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle > 48 DistToMT < 3000
 do TurnToMT 550000
 // обходят (FlankThreat = 1): каре против сильного, нескольких или врага вне зоны
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 1 CanKare = 1 KareFailed = 0
+if IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 850 MTIsStrong = 1 CanKare = 1 KareFailed = 0
 do FormateToKare 700000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 1 CanKare = 0 MTSideAngle > 48
 do TurnToMT 650000
@@ -4986,7 +4986,7 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do DoNothing 600000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 1 CanKare = 1 KareFailed = 1 MTSideAngle <= 48 EdgeDist <= OurRed GetFireReady < 40
 do DoNothing 600000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio >= 100 CanKare = 1 KareFailed = 0
+if IsMTCavalry = 1 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1600 ForceRatio >= 40 CanKare = 1 KareFailed = 0
 do FormateToKare 700000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio >= 100 CanKare = 0 MTSideAngle > 48
 do TurnToMT 650000
@@ -5000,7 +5000,7 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do DoNothing 600000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio >= 100 CanKare = 1 KareFailed = 1 MTSideAngle <= 48 EdgeDist <= OurRed GetFireReady < 40
 do DoNothing 600000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear >= 1 CanKare = 1 KareFailed = 0
+if IsMTCavalry = 0 MeleeMembers = 0 InKare = 0 FlankThreat = 0 DistToMT < 800 ForceRatio < 100 OtherEnemiesNear >= 1 CanKare = 1 KareFailed = 0 MoralPct > 70 GetTired < 20
 do FormateToKare 700000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear >= 1 CanKare = 0 MTSideAngle > 48
 do TurnToMT 650000
@@ -5014,7 +5014,7 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do DoNothing 600000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear >= 1 CanKare = 1 KareFailed = 1 MTSideAngle <= 48 EdgeDist <= OurRed GetFireReady < 40
 do DoNothing 600000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 1 KareFailed = 0
+if IsMTCavalry = 0 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 800 MTIsStrong = 1 ForceRatio < 100 OtherEnemiesNear = 0 CanKare = 1 KareFailed = 0
 do FormateToKare 700000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 0 MTSideAngle > 48
 do TurnToMT 650000
@@ -5146,8 +5146,6 @@ do MeleeAttack 500000
 #OVERRIDE COMMON
 // --- каре против конницы: пехота, и в атаке, и в обороне ---
 // конница ближе KareIn - строим каре (если в прошлое решение оно не построилось - это решение отдаём правилам)
-if SelfCav = 0 IsGun = 0 CanKare = 1 InKare = 0 CavNearDist < KareIn KareMissed = 0
-do FormateToKare
 // в каре, конница ближе KareOut: стреляем и никуда не бежим (выбранный огонь оставляем, иначе - залп каре)
 if SelfCav = 0 IsGun = 0 CanKare = 1 InKare = 1 CavNearDist < KareOut ChosenFire = 1
 do Keep
