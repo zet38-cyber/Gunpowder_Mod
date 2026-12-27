@@ -571,7 +571,7 @@ if GetLastCommTime > 0 GetNApparentEnemyForm > GetNApparentFriendlyForm St_KareF
 do FormateToLine 113
 if St_SquareFormation = 0 GetLastCommTime > 1 St_Attack = 0 St_March = 0 GetTired > 60 DistToMT > 3000 GetFireReady > 98 DistToAim > 200 UnitsAmount > 31 GetPolkCommand < 6
 do FormateToSquare 47
-if St_SquareFormation = 0 GetLastCommTime > 1 St_Attack = 0 St_March = 0 GetTired > 60 DistToMT > 1250 GetFireReady > 98 DistToAim > 200 UnitsAmount > 31 GetPolkCommand > 5
+if St_SquareFormation = 0 GetLastCommTime > 1 St_Attack = 0 St_March = 0 GetTired > 60 DistToMT > 1250 GetFireReady > 98 UnitsAmount > 31
 do FormateToSquare 48
 if GetLastCommTime > 0 St_March = 1 St_SquareFormation = 0 DistToAim > 1800 DistToMT > 1100 IsEnemOnWay = 0 UnitsAmount > 31
 do FormateToSquare 46
@@ -1261,7 +1261,7 @@ do MeleeAttack 900000
 //    собраны, заряжены, выстрел не нужно беречь - стреляют те, кто не в схватке (Fire не останавливает дерущихся)
 //    (V821 168, «ружья вверх-вниз»: только пока дерётся меньшинство и не чаще раза в 1500 тактов - раньше огонь каждые 100 тактов
 //    бил «в штыки» и отряд по кругу опускал и поднимал ружья посреди выигранной схватки)
-if OurReach > 0 IsMTCavalry = 0 DistToMT < 450 InKare = 0 GetFireReady >= 40
+if OurReach > 0 DistToMT < 750 GetFireReady >= 40
 do Fire 1080000
 //    выстрел бережём (враг бежит, рядом другие враги, врага вдвое больше) - дерёмся
 if OurReach > 0 IsMTCavalry = 0 DistToMT < 1500 InKare = 0 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady >= 40 SinceOurShot > 1500 OtherEnemiesNear >= 1
@@ -1270,7 +1270,7 @@ if OurReach > 0 IsMTCavalry = 0 DistToMT < 1500 InKare = 0 MeleePct > 0 MeleePct
 do MeleeAttack 900000
 if OurReach > 0 IsMTCavalry = 0 DistToMT < 1500 InKare = 0 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady >= 40 SinceOurShot > 1500 OtherEnemiesNear = 0 MTRetreating = 0 ForceRatio >= 200
 do MeleeAttack 900000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist < 60 MeleeMembers = 0 InKare = 0
+if OurReach > 0 IsMTCavalry = 0 MeleeMembers > 30 GetFireReady < 10
 do MeleeAttack 900000
 // каре в схватке: каре не ломаем; заряжены - стреляют свободные стороны, иначе держим
 if OurReach > 0 IsMTCavalry = 0 InKare = 1 MeleeMembers > 0 GetFireReady >= 40
@@ -1297,7 +1297,7 @@ do DoNothing 650000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 1 GetFireReady >= 60 EdgeDist > OurRed UnderFire = 1 DistToMT <= OurReach VolleyDone = 0
 do DoNothing 650000
 // спереди (подход не с фланга): линия до боя, огонь держим до первого выстрела в нас
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle <= 48 InLine = 0 LineFailed = 0 UnderFire = 0 DistToMT > OurYellow
+if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 FlankThreat = 0 MTSideAngle <= 48 InLine = 0 LineFailed = 0 UnderFire = 0 DistToMT > OurYellow
 do FormateToLine 520000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle <= 48 UnderFire = 0 MTCharging = 1 EdgeDist <= OurRed GetFireReady >= 40
 do VolleyNow 600000
@@ -1307,7 +1307,7 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do DoNothing 500000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle <= 48 UnderFire = 0 St_EnableFire = 1 VolleyDone = 1 EdgeDist <= OurRed
 do DoNothing 500000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle <= 48 UnderFire = 0 St_EnableFire = 0
+if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 FlankThreat = 0 MTSideAngle <= 48 UnderFire = 0
 do DoNothing 500000
 // в нас выстрелили - отвечаем залпом, перезаряжаемся на месте, стреляем дальше (60%+), пока враг в досягаемости
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 0 MTSideAngle <= 48 UnderFire = 1 DistToMT <= OurReach ZetStep = 0 GetFireReady >= 40
@@ -1399,7 +1399,7 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do FireNow 750000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 1 MTLoweringPct < 25 MTLoweredPct >= 50 FireReadyMT >= 50 SinceOurShot > 150 GetFireReady >= 40 DistToMT <= OurReach InColumn = 1
 do FireNow 750000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 1 SinceOurShot >= 8 SinceOurShot <= 150 DistToMT < 600
+if OurReach > 0 EdgeDist >= 60 MeleeMembers > 20 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 1 DistToMT < 600
 do MeleeAttack 700000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 1 SinceOurShot >= 8 SinceOurShot <= 150 DistToMT >= 600
 do ArmAttack 700000
@@ -1420,6 +1420,8 @@ if HasDefenceDir = 1 HaveMT = 0 GetStand = 1 DefenceDirDelta > DefenceDirToleran
 do TurnToDefenceDir 100
 if OurReach > 0 MeleeMembers < 10 St_EnableFire = 1 VolleyDone = 1 UnitsAmount > 75 UnitsAmountMT < 31
 do DisableFire 500000
+if GetLastCommTime > 0 DistToAim < 200 UnitsAmount > 31 GetDistToEnmTower > 1500 CavNearDist > 1400 DistToMTUnit > 1500 UnderFire = 0 GetStand = 1
+do FormateToLine 1500
 #REACT ATTACK
 // то же быстрой реакцией между решениями (боты «Трудно» и отряды игрока): ступени 1-4, не во время обхода
 // V821 166 «Трудно»: у врага ружья подняты (не целится, не стрелял) - всегда рукопашная, выше обхода (он был 2000000 и
@@ -2165,14 +2167,14 @@ do MeleeAttack 1000000
 //    растянуты - делаем, что большинство: в атаке все втягиваются в штыки
 if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch > 250 SinceOurShot >= 8
 do MeleeAttack 1000000
-if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady < 40 SinceOurShot >= 8
+if Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady < 10
 do MeleeAttack 1000000
 if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady >= 40 SinceOurShot >= 8 SinceOurShot <= 1500
 do MeleeAttack 1000000
 //    собраны, заряжены, выстрел не нужно беречь - стреляют те, кто не в схватке (Fire не останавливает дерущихся)
 //    (V821 168, «ружья вверх-вниз»: только пока дерётся меньшинство и не чаще раза в 1500 тактов - раньше огонь каждые 100 тактов
 //    бил «в штыки» и отряд по кругу опускал и поднимал ружья посреди выигранной схватки)
-if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady >= 40 SinceOurShot > 1500 OtherEnemiesNear = 0 MTRetreating = 0 ForceRatio < 200
+if Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 10 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct < 40 OurStretch <= 250 GetFireReady > 50 OtherEnemiesNear = 0 MTRetreating = 0 DistToMT < 401
 do Fire 1200000
 //    выстрел бережём (враг бежит, рядом другие враги, врага вдвое больше) - дерёмся
 if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleePct > 0 MeleePct < 50 OurStretch <= 250 GetFireReady >= 40 SinceOurShot > 1500 OtherEnemiesNear >= 1
@@ -2188,7 +2190,7 @@ if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct
 do ArmAttack 400000
 //OFF_if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleeMembers = 0 MTFiredPct < 30 FireReadyMT < 25 DistToMT < 600
 //OFF_do MeleeAttack 400000
-if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleeMembers = 0 MTFiredPct < 30 FireReadyMT < 25 DistToMT >= 600
+if Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 MoralPct >= 40 CavNearDist > 900 DistToMT < 3000 MeleeMembers = 0 MTFiredPct > 70 FireReadyMT < 25 GetFireReady < 10
 do ArmAttack 400000
 // 2б) мы выстрелили (хоть частью; выстрел виден, по этой цели) - залп идёт 8 тактов, потом сразу в штыки
 if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 MeleeMembers = 0 MTFiredPct < 30 FireReadyMT >= 25 SinceOurShot < 8
@@ -2308,7 +2310,7 @@ do FireNow 3400000
 // 184c: обход/атака в лоб, исходное условие 987. Ветви взаимоисключающие, вес сохранён.
 if FlankWeakFront = 0 AiLevel >= 2 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 DistToMT >= 600 DistToMT > OurYellow FlankPhase = 0 MeleeMembers = 0 MTFiredPct < 30 MTIsLine = 1 MTFrontAngle < 48 ForcePct >= 130 OffenseRole != 1
 do FlankMarch 2000000
-if FlankWeakFront != 0 AiLevel >= 2 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 DistToMT >= 600 DistToMT > OurYellow FlankPhase = 0 MeleeMembers = 0 MTFiredPct < 30 MTIsLine = 1 MTFrontAngle < 48 ForcePct >= 130 OffenseRole != 1 MTClass != FlankWeakJaeger MTIsMilitia = 0
+if FlankWeakFront != 0 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 DistToMT >= 600 FlankPhase = 0 MeleeMembers = 0 MTIsLine = 1 MTFrontAngle < 48 ForcePct >= 130 MTIsMilitia = 0
 do FlankMarch 2000000
 if FlankWeakFront != 0 AiLevel >= 2 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 DistToMT < 3000 DistToMT >= 600 DistToMT > OurYellow FlankPhase = 0 MeleeMembers = 0 MTFiredPct < 30 MTIsLine = 1 MTFrontAngle < 48 ForcePct >= 130 OffenseRole != 1 MTClass = FlankWeakJaeger GetNUnitsDiff <= FlankWeakCount GetMeleeForceDiff <= FlankWeakMelee
 do FlankMarch 2000000
@@ -2333,7 +2335,7 @@ do ArmAttack 2000000
 // 184c: обход/атака в лоб, исходное условие 989. Ветви взаимоисключающие, вес сохранён.
 if FlankWeakFront = 0 AiLevel >= 2 FlankPhase = 2 Resting = 0 MoralPct >= 20 CavNearDist > 900 MeleeMembers = 0 MTFiredPct < 30 DistToMT > OurYellow ForcePct >= 130 OffenseRole != 1
 do FlankMarch 2000000
-if FlankWeakFront != 0 AiLevel >= 2 FlankPhase = 2 Resting = 0 MoralPct >= 20 CavNearDist > 900 MeleeMembers = 0 MTFiredPct < 30 DistToMT > OurYellow ForcePct >= 130 OffenseRole != 1 MTClass != FlankWeakJaeger MTIsMilitia = 0
+if FlankWeakFront != 0 FlankPhase = 2 Resting = 0 MoralPct >= 70 CavNearDist > 900 MeleeMembers = 0 DistToMT > OurYellow ForcePct >= 130 MTIsMilitia = 0 GetTired > 50
 do FlankMarch 2000000
 if FlankWeakFront != 0 AiLevel >= 2 FlankPhase = 2 Resting = 0 MoralPct >= 20 CavNearDist > 900 MeleeMembers = 0 MTFiredPct < 30 DistToMT > OurYellow ForcePct >= 130 OffenseRole != 1 MTClass = FlankWeakJaeger GetNUnitsDiff <= FlankWeakCount GetMeleeForceDiff <= FlankWeakMelee
 do FlankMarch 2000000
@@ -2621,7 +2623,7 @@ if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct
 do ArmAttack 400000
 if Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 FlankPhase != 2 MeleeMembers = 0 MTFiredPct > 90 FireReadyMT < 10 DistToMT < 600 GetMeleeForceDiff > 115
 do MeleeAttack 400000
-if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 FlankPhase != 2 DistToMT < 1500 MeleeMembers = 0 MTFiredPct < 30 FireReadyMT < 25 DistToMT >= 600
+if Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 40 CavNearDist > 900 FlankPhase != 2 DistToMT < 1500 MTFiredPct < 30 FireReadyMT < 25 DistToMT >= 600 IsMTStandGround = 0 FireReadyMT < 15 GetMeleeForceDiff > 115
 do ArmAttack 400000
 // 2б) мы выстрелили (хоть частью; выстрел виден, по этой цели) - залп идёт 8 тактов, потом сразу в штыки
 if AiLevel >= 1 Resting = 0 IsMTCavalry = 0 IsMTCannon = 0 OurReach > 0 MoralPct >= 25 CavNearDist > 900 FlankPhase != 2 DistToMT < 1500 MeleeMembers = 0 MTFiredPct < 30 FireReadyMT >= 25 SinceOurShot < 8
@@ -4599,6 +4601,8 @@ if GetLastCommTime > 0 GetStandTime > 5 GetDistToFriendlyForm < 100 GetTired > 4
 do KeepDistInReserv 17
 if GetLastCommTime > 0 DistToAim < 200 UnitsAmount > 31 GetDistToEnmTower > 1500 CavNearDist > 1400 DistToMTUnit > 1500 UnderFire = 0 GetStand = 1
 do FormateToLine 1500
+if GetLastCommTime > 0 GetStandTime > 2 St_Attack = 0 GetTired > 40 DistToMT < 900 IsStandGround = 0 AngToMT > 42 UnitsAmount > 50 FireReadyMT > 40 GetMeleeForceDiff < 100
+do MoveBack 65
 #TACTICS COMMON
 // Старые оригинальные правила не обходят лимит гранат и приоритет отрядов.
 // 186: legacy building actions
@@ -5022,8 +5026,8 @@ if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 Flank
 do DoNothing 600000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 0 MTSideAngle <= 48 EdgeDist <= OurRed GetFireReady < 40
 do DoNothing 600000
-if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 1 KareFailed = 1 MTSideAngle > 48
-do TurnToMT 650000
+//OFF_if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 1 KareFailed = 1 MTSideAngle > 48
+//OFF_do TurnToMT 650000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 1 KareFailed = 1 MTSideAngle <= 48 EdgeDist > OurRed
 do DoNothing 600000
 if OurReach > 0 IsMTCavalry = 0 EdgeDist >= 60 MeleeMembers = 0 InKare = 0 FlankThreat = 1 DistToMT < 1200 MTIsStrong = 0 ForceRatio < 100 OtherEnemiesNear = 0 MTInZone = 0 CanKare = 1 KareFailed = 1 MTSideAngle <= 48 EdgeDist <= OurRed GetFireReady < 40
